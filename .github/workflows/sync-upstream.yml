@@ -47,12 +47,9 @@ jobs:
           git checkout main
           git reset --hard origin/main
 
-          ORIGIN_SHA="$(git rev-parse origin/main)"
-          UPSTREAM_SHA="$(git rev-parse upstream/main)"
-
-          if [ "$ORIGIN_SHA" = "$UPSTREAM_SHA" ]; then
+          if git merge-base --is-ancestor upstream/main origin/main; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Fork is already synchronized with upstream."
+            echo "Fork already contains every upstream commit."
             exit 0
           fi
 
